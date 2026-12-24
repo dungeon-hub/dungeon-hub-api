@@ -1,0 +1,39 @@
+package net.dungeonhub.model.skill_event
+
+import net.dungeonhub.enums.SkillEventStatus
+import net.dungeonhub.model.discord_server.DiscordServerModel
+import net.dungeonhub.service.MoshiService
+import net.dungeonhub.structure.model.UpdateableModel
+import java.time.Instant
+
+/**
+ * A temporary Hypixel SkyBlock skill competition of a Discord server.
+ *
+ * [skill] is the name of a Hypixel SkyBlock skill (for example `Farming`, `Mining` or `Combat`).
+ * [channelId] is the Discord channel the bot posts the announcement message with the
+ * join/leave buttons into. All timestamps are UTC.
+ */
+class SkillEventModel(
+    val id: Long,
+    val discordServer: DiscordServerModel,
+    val name: String,
+    val skill: String,
+    val status: SkillEventStatus,
+    val createdAt: Instant,
+    val startAt: Instant,
+    val endAt: Instant,
+    val createdBy: Long,
+    val channelId: Long,
+    val discordMessageId: Long?,
+    val discordEventId: Long?
+) : UpdateableModel<SkillEventUpdateModel, SkillEventModel> {
+    companion object {
+        fun fromJson(json: String): SkillEventModel {
+            return MoshiService.moshi.adapter(SkillEventModel::class.java).fromJson(json)!!
+        }
+    }
+
+    override fun getUpdateModel(): SkillEventUpdateModel {
+        return SkillEventUpdateModel()
+    }
+}
