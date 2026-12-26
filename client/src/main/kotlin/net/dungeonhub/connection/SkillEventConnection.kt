@@ -11,9 +11,11 @@ import net.dungeonhub.model.skill_event.SkillEventJoinModel
 import net.dungeonhub.model.skill_event.SkillEventModel
 import net.dungeonhub.model.skill_event.SkillEventParticipantModel
 import net.dungeonhub.model.skill_event.SkillEventParticipantUpdateModel
+import net.dungeonhub.model.skill_event.SkillEventProfileSelectModel
 import net.dungeonhub.model.skill_event.SkillEventUpdateModel
 import net.dungeonhub.structure.AuthenticatedModuleConnection
 import net.dungeonhub.structure.ClientlessConnection
+import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -72,6 +74,16 @@ class SkillEventConnection(private val server: Long, override val client: Authen
             if (joinModel != null) {
                 setBody(joinModel)
             }
+        }
+
+    /**
+     * Selects the SkyBlock profile of a participant. Only possible while the event is still
+     * SCHEDULED. The bot calls this when a participant picks a profile in the management menu.
+     */
+    suspend fun selectProfile(eventId: Long, userId: Long, profileId: UUID): SkillEventParticipantModel? =
+        dhApiRequest("$eventId/participants/$userId/profile") {
+            method = HttpMethod.Put
+            setBody(SkillEventProfileSelectModel(userId = userId, profileId = profileId))
         }
 
     /** Removes a Discord user from the event. Only possible before the event starts. */

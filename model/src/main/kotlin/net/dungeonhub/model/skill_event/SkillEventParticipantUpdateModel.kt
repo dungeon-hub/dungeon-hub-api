@@ -11,13 +11,13 @@ import java.util.UUID
  * Update data of a [SkillEventParticipantModel]. All fields are optional and only non-null values
  * are applied.
  *
- * This model is used by the bot to persist the captured starting and ending XP values and the
- * finalized result of a participant.
+ * This model is used by the bot to select a participant's profile and to persist the captured
+ * starting and ending XP values and the finalized result of a participant.
  */
 class SkillEventParticipantUpdateModel(
+    var selectedProfileId: UUID? = null,
     var startingXp: Double? = null,
     var startingSnapshotAt: Instant? = null,
-    var startingProfileId: UUID? = null,
     var endingXp: Double? = null,
     var endingSnapshotAt: Instant? = null,
     var gainedXp: Double? = null,

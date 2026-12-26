@@ -11,6 +11,10 @@ import java.util.UUID
 /**
  * A participant of a [SkillEventModel], associated with a Discord user and their Hypixel player.
  *
+ * [selectedProfileId] is the SkyBlock profile the participant competes with. It is `null` until
+ * the participant picks a profile (before the event starts) or the bot auto-selects one when the
+ * event starts. Once the starting XP is captured, the profile is frozen for the rest of the event.
+ *
  * The starting and ending XP values are captured by the bot from historical profile snapshots.
  * The finalized result is persisted so that finished leaderboards stay stable.
  */
@@ -19,11 +23,10 @@ class SkillEventParticipantModel(
     val event: SkillEventModel,
     val user: DiscordUserModel,
     val uuid: UUID,
-    val preferredProfileId: UUID?,
+    val selectedProfileId: UUID?,
     val joinedAt: Instant,
     val startingXp: Double?,
     val startingSnapshotAt: Instant?,
-    val startingProfileId: UUID?,
     val endingXp: Double?,
     val endingSnapshotAt: Instant?,
     val gainedXp: Double?,

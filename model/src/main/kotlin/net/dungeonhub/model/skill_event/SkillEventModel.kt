@@ -11,7 +11,8 @@ import java.time.Instant
  *
  * [skill] is the name of a Hypixel SkyBlock skill (for example `Farming`, `Mining` or `Combat`).
  * [channelId] is the Discord channel the bot posts the announcement message with the
- * join/leave buttons into. All timestamps are UTC.
+ * join/leave buttons into. The announcement message is managed as a static message of type
+ * `SkillEventPanel` whose object id is the event id. All timestamps are UTC.
  */
 class SkillEventModel(
     val id: Long,
@@ -24,7 +25,6 @@ class SkillEventModel(
     val endAt: Instant,
     val createdBy: Long,
     val channelId: Long,
-    val discordMessageId: Long?,
     val discordEventId: Long?
 ) : UpdateableModel<SkillEventUpdateModel, SkillEventModel> {
     companion object {

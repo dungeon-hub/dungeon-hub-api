@@ -9,8 +9,8 @@ import java.time.Instant
  * Update data of a [SkillEventModel]. All fields are optional and only non-null values are applied.
  *
  * Setting [status] to `CANCELLED` cancels a scheduled or active event.
- * [discordMessageId] and [discordEventId] are set by the bot after it posted the announcement
- * message and created the native Discord event.
+ * [discordEventId] is set by the bot after it created the native Discord event. The announcement
+ * message is tracked through the static message of type `SkillEventPanel` instead.
  */
 class SkillEventUpdateModel(
     var name: String? = null,
@@ -19,7 +19,6 @@ class SkillEventUpdateModel(
     var durationMinutes: Long? = null,
     var channelId: Long? = null,
     var status: SkillEventStatus? = null,
-    var discordMessageId: Long? = null,
     var discordEventId: Long? = null
 ) : UpdateModel<SkillEventModel> {
     fun toJson(): String {
