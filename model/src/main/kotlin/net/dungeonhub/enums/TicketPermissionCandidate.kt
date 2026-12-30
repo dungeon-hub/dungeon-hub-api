@@ -6,5 +6,6 @@ enum class TicketPermissionCandidate {
     AdditionalRoles,
     TicketCreator,
     TicketClaimer,
-    Everyone
+    Everyone,
+    TicketGuest
 }

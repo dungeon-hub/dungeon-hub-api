@@ -7,7 +7,11 @@ import net.dungeonhub.structure.model.UpdateModel
 class TicketUpdateModel(
     var state: TicketState?,
     var channel: Long?,
-    claimer: Long?
+    claimer: Long?,
+    /** Users to add as participants, or to change the role of. Applied as a delta, so concurrent additions don't overwrite each other. */
+    val addParticipants: List<TicketParticipantUpdateModel>? = null,
+    /** Ids of users to remove from the participants. */
+    val removeParticipants: List<Long>? = null
 ): UpdateModel<TicketModel> {
     var claimer: Long? = claimer
         set(value) {

@@ -79,7 +79,8 @@ data class TicketPanelPermissionsModel(
                     TicketPhase.Open, standardChannelPermissions,
                     TicketAction.Unclaim
                 ),
-                TicketPermissionCandidate.Everyone to defaultPermissions(TicketPhase.Open, hiddenChannelPermissions)
+                TicketPermissionCandidate.Everyone to defaultPermissions(TicketPhase.Open, hiddenChannelPermissions),
+                TicketPermissionCandidate.TicketGuest to defaultPermissions(TicketPhase.Open, standardChannelPermissions)
             ),
             closed = mapOf(
                 TicketPermissionCandidate.SupportTeam to defaultPermissions(
@@ -95,7 +96,8 @@ data class TicketPanelPermissionsModel(
                     TicketAction.Reopen, TicketAction.Delete, TicketAction.GenerateTranscript
                 ),
                 TicketPermissionCandidate.TicketClaimer to defaultPermissions(TicketPhase.Closed, standardChannelPermissions),
-                TicketPermissionCandidate.Everyone to defaultPermissions(TicketPhase.Closed, hiddenChannelPermissions)
+                TicketPermissionCandidate.Everyone to defaultPermissions(TicketPhase.Closed, hiddenChannelPermissions),
+                TicketPermissionCandidate.TicketGuest to defaultPermissions(TicketPhase.Closed, emptyMap())
             )
         )
 

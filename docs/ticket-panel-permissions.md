@@ -46,8 +46,9 @@ The groups a member can belong to for a ticket. The model doesn't know who belon
 | `SupportTeam` | they have one of the panel's `supportRoles` |
 | `AdditionalRoles` | they have one of the panel's `additionalRoles` |
 | `TicketCreator` | they are `ticket.user` |
-| `TicketClaimer` | they are `ticket.claimer` |
+| `TicketClaimer` | they are `ticket.claimer`, or an `AdditionalClaimer` participant of the ticket |
 | `Everyone` | always |
+| `TicketGuest` | they are a `Guest` participant of the ticket (`ticket.participants`) |
 
 A member usually matches several candidates at once. For example, a supporter who claimed a ticket is `Everyone`, `SupportTeam` and `TicketClaimer`.
 
@@ -228,6 +229,7 @@ This returns the candidate's channel map for the phase. If the model doesn't con
 | `TicketCreator` | `ticket.user` (member overwrite) | always |
 | `TicketClaimer` | `ticket.claimer` (member overwrite) | only if there is a claimer |
 | `Everyone` | the `@everyone` role (role id = guild id) | always |
+| `TicketGuest` | each `Guest` participant (member overwrite) | only if there are guests |
 
 Rules for building the overwrites:
 
@@ -253,6 +255,7 @@ Open phase:
 | `TicketCreator` | ✓ | – | – | ✓ | ✓ | ✓ |
 | `TicketClaimer` | – | – | ✓ | – | – | – |
 | `Everyone` | – | – | – | – | – | – |
+| `TicketGuest` | – | – | – | – | – | – |
 
 Closed phase:
 
@@ -263,6 +266,7 @@ Closed phase:
 | `TicketCreator` | ✓ | ✓ | ✓ |
 | `TicketClaimer` | – | – | – |
 | `Everyone` | – | – | – |
+| `TicketGuest` | – | – | – |
 
 Notes:
 - The claimer can only unclaim through `TicketClaimer`. Usually the claimer is also on the support team, though, and gets that team's actions too.
@@ -279,6 +283,7 @@ Notes:
 | `TicketCreator` | standard | `{}`, so no overwrite: the creator loses access when the ticket is closed |
 | `TicketClaimer` | standard | standard |
 | `Everyone` | `ViewChannel` denied | `ViewChannel` denied |
+| `TicketGuest` | standard | `{}`, so no overwrite: guests lose access when the ticket is closed |
 
 ## Creating and updating panels
 

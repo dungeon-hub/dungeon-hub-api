@@ -44,6 +44,9 @@ class DiscordUserConnection(override val client: DungeonHubClient) : Authenticat
 
     suspend fun getMyClaimedTickets(): List<TicketModel>? = dhApiRequest("me/claimed-tickets") {}
 
+    /** Tickets the current user was added to as a participant, e.g. as an additional claimer. */
+    suspend fun getMyParticipatingTickets(): List<TicketModel>? = dhApiRequest("me/participating-tickets") {}
+
     companion object : ClientlessConnection<DiscordUserConnection> {
         override fun authenticated(authenticationProvider: AuthenticationProvider): DiscordUserConnection {
             return DiscordUserConnection(AuthenticatedClient(authenticationProvider))
