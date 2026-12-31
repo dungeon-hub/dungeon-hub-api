@@ -1,6 +1,7 @@
 package net.dungeonhub.model.skill_event
 
 import net.dungeonhub.enums.SkillEventStatus
+import net.dungeonhub.enums.SkillEventType
 import net.dungeonhub.service.MoshiService
 import net.dungeonhub.structure.model.UpdateModel
 import java.time.Instant
@@ -14,7 +15,7 @@ import java.time.Instant
  */
 class SkillEventUpdateModel(
     var name: String? = null,
-    var skill: String? = null,
+    var skill: SkillEventType? = null,
     var startAt: Instant? = null,
     var durationMinutes: Long? = null,
     var channelId: Long? = null,
