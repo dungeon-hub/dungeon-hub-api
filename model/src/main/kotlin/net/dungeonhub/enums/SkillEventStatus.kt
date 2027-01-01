@@ -5,14 +5,14 @@ package net.dungeonhub.enums
  */
 enum class SkillEventStatus {
     /** The event was created but has not started yet. Participants can still join or leave. */
-    SCHEDULED,
+    Scheduled,
 
     /** The event is running. Starting XP has been captured for the participants. */
-    ACTIVE,
+    Active,
 
     /** The event has ended and the final results are available. */
-    FINISHED,
+    Finished,
 
     /** The event was cancelled before it finished. */
-    CANCELLED
+    Cancelled
 }

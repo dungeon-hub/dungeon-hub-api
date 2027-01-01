@@ -5,14 +5,14 @@ package net.dungeonhub.enums
  */
 enum class SkillEventResultStatus {
     /** The event has not finished yet, no final result exists. */
-    PENDING,
+    Pending,
 
     /** Starting and ending XP could be determined and the gained XP is valid. The participant is ranked. */
-    OK,
+    Ok,
 
     /** A reliable result could not be calculated because data was missing. The participant is not ranked. */
-    INCOMPLETE,
+    Incomplete,
 
     /** The gained XP was negative, which indicates inconsistent data. The participant is not ranked. */
-    INVALID
+    Invalid
 }

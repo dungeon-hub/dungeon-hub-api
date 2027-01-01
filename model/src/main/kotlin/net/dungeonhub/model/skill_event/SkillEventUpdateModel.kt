@@ -9,7 +9,7 @@ import java.time.Instant
 /**
  * Update data of a [SkillEventModel]. All fields are optional and only non-null values are applied.
  *
- * Setting [status] to `CANCELLED` cancels a scheduled or active event.
+ * Setting [status] to `Cancelled` cancels a scheduled or active event.
  * [discordEventId] is set by the bot after it created the native Discord event. The announcement
  * message is tracked through the static message of type `SkillEventPanel` instead.
  */
