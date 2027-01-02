@@ -29,7 +29,6 @@ class SkillEventParticipantModel(
     val startingSnapshotAt: Instant?,
     val endingXp: Double?,
     val endingSnapshotAt: Instant?,
-    val gainedXp: Double?,
     val resultStatus: SkillEventResultStatus,
     val resultReason: SkillEventResultReason?
 ) : Model {

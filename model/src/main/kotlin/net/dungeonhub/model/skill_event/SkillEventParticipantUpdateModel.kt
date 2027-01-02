@@ -20,7 +20,6 @@ class SkillEventParticipantUpdateModel(
     var startingSnapshotAt: Instant? = null,
     var endingXp: Double? = null,
     var endingSnapshotAt: Instant? = null,
-    var gainedXp: Double? = null,
     var resultStatus: SkillEventResultStatus? = null,
     var resultReason: SkillEventResultReason? = null
 ) : UpdateModel<SkillEventParticipantModel> {
