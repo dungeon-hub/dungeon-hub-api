@@ -5,5 +5,7 @@ enum class StaticMessageType {
     TotalLeaderboard,
     ReputationLeaderboard,
     TicketPanel,
-    PriceMessage
+    PriceMessage,
+    /** A skill event announcement with join/leave/leaderboard buttons. The event id is stored in [StaticMessageModel.objectIds]. */
+    SkillEventPanel
 }

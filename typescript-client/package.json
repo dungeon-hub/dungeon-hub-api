@@ -1,6 +1,6 @@
 {
   "name": "@dungeon-hub/api-client",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Angular client for the Dungeon Hub API",
   "author": "Taubsie <taubsie@dungeon-hub.net>",
   "license": "GPL-3.0",
